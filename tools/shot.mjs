@@ -1,0 +1,10 @@
+// Dev screenshots: node tools/shot.mjs out.jpg '{"map":"valley"}' 'js run in page after load' [w h]
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module'
+const { chromium } = createRequire('/')('playwright'), root = path.resolve(import.meta.dirname, '..'), [out, cfg, code = '', w = 960, h = 540, page_ = 'view.html'] = process.argv.slice(2)
+const mime = { js: 'text/javascript', html: 'text/html', json: 'application/json', webp: 'image/webp', mp3: 'audio/mpeg', css: 'text/css' }
+const srv = http.createServer((q, s) => { const f = path.join(root, decodeURIComponent(q.url.split('?')[0])); fs.readFile(f, (e, d) => { if (e) { s.writeHead(404); return s.end() } s.writeHead(200, { 'content-type': mime[f.split('.').pop()] || 'application/octet-stream' }); s.end(d) }) }).listen(0)
+const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: +w, height: +h } }); p.setDefaultTimeout(170000)
+let errs = 0; p.on('console', m => { if (['error', 'warning'].includes(m.type()) && errs++ < 8 && !/GPU stall/.test(m.text())) console.log(m.type(), m.text().slice(0, 1800)) }); p.on('pageerror', e => console.log('PAGEERR', e.stack.slice(0, 900)))
+const t0 = Date.now(); await p.goto(`http://localhost:${srv.address().port}/${page_}`); await p.evaluate(c => go(c), JSON.parse(cfg)); console.log('loaded', Date.now() - t0)
+const shots = code.split('//--').map(s => s.trim()).filter(Boolean); for (let i = 0; i < shots.length; i++) { const r = await p.evaluate(c => new Promise((ok, no) => { requestAnimationFrame(async () => { try { ok({ r: await (0, eval)(`(async()=>{${c}})()`), png: document.querySelector('canvas').toDataURL('image/jpeg', .93) }) } catch (e) { no(e) } }) }), shots[i]); if (r.r !== undefined) console.log(JSON.stringify(r.r)); fs.writeFileSync(out.replace(/(\.\w+)$/, (shots.length > 1 ? '_' + i : '') + '$1'), Buffer.from(r.png.split(',')[1], 'base64')); console.log('shot', i, Date.now() - t0) }
+await b.close(); srv.close()
