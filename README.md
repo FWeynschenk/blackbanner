@@ -6,7 +6,7 @@ A Qin dynasty battle game for the browser. Command an army of several hundred me
 
 Play it at https://flwe.nl/blackbanner/.
 
-Three battles: Changping (260 BC, against Zhao), the Chu crossing (223 BC) and North of the wall (215 BC, against the Xiongnu).
+Three battles: Changping (260 BC, against Zhao), the Chu crossing (223 BC) and North of the wall (215 BC, against the Xiongnu). Alone, or online with up to eight players.
 
 ## Run it
 
@@ -39,6 +39,14 @@ Then open http://localhost:8080. It needs a desktop browser with WebGL 2, a keyb
 
 If you die, press E to take the nearest man's place.
 
+## Play online
+
+Choose Play online, host a battle, and send the room code or the invite link. Up to eight people fight against each other or together against the computer. The units of a side are shared among the players on it, and the computer leads a side with nobody on it. People can join while the battle is going on.
+
+There is no game server. The host's browser runs the battle and the others connect to it directly over WebRTC, so players can see each other's internet address. If the host leaves, the next player carries the battle on. Public Nostr relays are used only to find each other; the list is in `src/net.js`. Some strict company or mobile networks block direct connections.
+
+For testing without a network, add `?local` to the address and open the game in two tabs.
+
 ## Code
 
 | File | What it does |
@@ -48,6 +56,8 @@ If you die, press E to take the nearest man's place.
 | `src/pose.js`, `army.js`, `draw.js` | Animation, inverse kinematics, instanced skinned soldiers with levels of detail |
 | `src/gfx.js`, `shade.js`, `world.js`, `terrain.js`, `fx.js` | Renderer, shaders, landscape, grass, water, particles |
 | `src/player.js`, `main.js`, `audio.js` | Possession, cameras, input, orders, interface, sound |
+| `src/net.js`, `online.js`, `wire.js`, `pilot.js` | Rooms, lobby and hosting, snapshots with prediction and smoothing, one set of controls for near and far players |
+| `tools/online.mjs`, `net.mjs` | Several players in one battle: without a browser (with delay and packet loss), and with real pages |
 | `tools/battle.mjs`, `duel.mjs` | Balance checks without graphics |
 | `tools/play.mjs`, `shot.mjs`, `view.html` | Scripted play and a model viewer |
 | `tools/assets/` | Scripts that built `assets/` from the sources below |
@@ -57,4 +67,4 @@ If you die, press E to take the nearest man's place.
 - Horse: "HORSE [DRAFT HORSE]" by BlueMesh, CC BY 4.0, https://sketchfab.com/3d-models/725065392aad4b04b7a172f8cd965497. Changed: rig simplified, coat made tintable, new mane, tail and tack. Keep this credit wherever you use the game.
 - People: MakeHuman, CC0. Motion: Quaternius Universal Animation Library, CC0. Ground, rocks, plants and skies: Poly Haven, CC0.
 - Sounds: OpenGameArt contributors StarNinjas, artisticdude, HaelDB, TinyWorlds, Some Weirdo, EZduzziteh and Vehicle; the rest are synthesised.
-- Lettering: Yuji Boku, SIL Open Font License. Code libraries: three.js (MIT) and Rapier (Apache 2.0), licences in `vendor/`.
+- Lettering: Yuji Boku, SIL Open Font License. Code libraries: three.js (MIT), Rapier (Apache 2.0) and Trystero (MIT), licences in `vendor/`.
