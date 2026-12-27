@@ -12,7 +12,7 @@ Three battles: Changping (260 BC, against Zhao), the Chu crossing (223 BC) and N
 
 It is a static site with no build step, but it needs a web server because it loads its own files:
 
-    npm start        # python3 -m http.server 8080
+    npm start        # npx serve . --listen 8080
 
 Then open http://localhost:8080. It needs a desktop browser with WebGL 2, a keyboard and a mouse. Graphics settings are Low, Medium, High and Ultra, and the resolution adapts to the frame rate.
 
