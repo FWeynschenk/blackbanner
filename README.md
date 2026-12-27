@@ -62,7 +62,13 @@ For testing without a network, add `?local` to the address and open the game in 
 | `tools/play.mjs`, `shot.mjs`, `view.html` | Scripted play and a model viewer |
 | `tools/assets/` | Scripts that built `assets/` from the sources below |
 
+## Publishing
+
+Live at https://flwe.nl/blackbanner/. Every push to `main` publishes it (`.github/workflows/publish.yml`), without `tools/`, `README.md`, `package.json`, `view.html` and `src/view.js`.
+
 ## Credits
+
+The code is MIT licensed (`LICENSE`). The assets and libraries below keep their own licences.
 
 - Horse: "HORSE [DRAFT HORSE]" by BlueMesh, CC BY 4.0, https://sketchfab.com/3d-models/725065392aad4b04b7a172f8cd965497. Changed: rig simplified, coat made tintable, new mane, tail and tack. Keep this credit wherever you use the game.
 - People: MakeHuman, CC0. Motion: Quaternius Universal Animation Library, CC0. Ground, rocks, plants and skies: Poly Haven, CC0.
